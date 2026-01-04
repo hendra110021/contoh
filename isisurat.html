@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat Cinta untuk Nayara</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Noto+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+    --primary:#ee2b6c;
+    --bg:#221016;
+    --paper:#2d161e;
+    --inner:#261218;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:radial-gradient(circle at top,#351722,var(--bg));
+    color:#fff;
+    min-height:100vh;
+}
+
+main{
+    max-width:820px;
+    margin:auto;
+    padding:40px 16px 120px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+.header span{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+.header h1{
+    font-size:clamp(32px,6vw,46px);
+    margin:10px 0;
+}
+.header p{color:#fff8}
+
+.letter{
+    background:var(--paper);
+    border-radius:20px;
+    padding:6px;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+.paper{
+    background:var(--inner);
+    border-radius:16px;
+    padding:30px;
+    font-family:"Noto Sans",sans-serif;
+    line-height:1.8;
+}
+
+.paper h3{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    font-size:28px;
+    margin-bottom:6px;
+}
+.date{
+    font-size:12px;
+    color:#ffffff88;
+    margin-bottom:20px;
+}
+
+blockquote{
+    border-left:4px solid var(--primary);
+    padding:12px 16px;
+    background:#ffffff10;
+    margin:24px 0;
+    font-style:italic;
+}
+
+.signature{
+    margin-top:40px;
+    text-align:right;
+    border-top:1px solid #ffffff22;
+    padding-top:20px;
+}
+.signature span{
+    color:var(--primary);
+    font-weight:800;
+    font-size:20px;
+}
+
+/* ===== MUSIC PLAYER ===== */
+.music{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#181113;
+    border:1px solid #39282e;
+    border-radius:999px;
+    padding:10px 14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+.music .disc{
+    width:40px;height:40px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--primary),#ff8ba7);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    animation:spin 4s linear infinite;
+}
+.music small{
+    font-size:10px;
+    color:var(--primary);
+    font-weight:700;
+}
+.music span{
+    font-size:14px;
+    white-space:nowrap;
+}
+.music i{cursor:pointer}
+
+@keyframes spin{
+    from{transform:rotate(0)}
+    to{transform:rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<main>
+    <div class="header">
+        <span>SECRET MESSAGE</span>
+        <h1>Untuk Nayara</h1>
+        <p>Please read this when you are alone.</p>
+    </div>
+
+    <div class="letter">
+        <div class="paper">
+            <h3>Dear Nayara,</h3>
+            <div class="date">4 January 2026</div>
+
+            <p>
+
+                Naraya, I will not write with half a heart today. There is an urge too strong to be restrained, a feeling surging through my veins every time your name passes through my mind. You don’t merely exist—you take over my thoughts, disturb my calm, and make me relish every single moment of it.
+
+            </p><br>
+            
+            <p>I may not be good with words, but all of this is my feeling—why I chose you.</p><br>
+            <p>I love the way you spark curiosity. Just the way you exist is enough to make me want to draw closer, closer still, as if distance itself were a challenge I want to conquer slowly.</p><br>
+
+            <p>
+                Naraya, I desire everything that is part of you. I long for the gentle touch of your hands, the warmth of your embrace, and your gaze that never fails to leave me enchanted. I want everything you carry within you to belong only to me. 
+            </p><br>
+
+            <blockquote>
+                “YOU ARE THE MOST PRECIOUS PERSON I HAVE EVER KNOWN, SO PLEASE STAY WITH ME.”
+            </blockquote>
+
+            <div class="signature">
+                <p>Forever yours,</p>
+                <span>Your Secret Admirer</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- AUDIO (AUTO PLAY) -->
+<audio id="bgMusic" autoplay loop>
+    <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC PLAYER -->
+<div class="music">
+    <div class="disc"><i class="fa-solid fa-music"></i></div>
+    <div>
+        <small>NOW PLAYING</small>
+        <span>Perfect - Ed Sheeran</span>
+    </div>
+    <i id="music-toggle" class="fa-solid fa-pause"></i>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+const toggle = document.getElementById("music-toggle");
+
+// volume lembut
+music.volume = 0.5;
+
+// PAKSA PLAY SAAT LOAD
+window.addEventListener("load", () => {
+    music.play().catch(() => {
+        // jika browser blokir, play saat klik pertama
+        document.addEventListener("click", () => music.play(), { once:true });
+    });
+});
+
+// tombol play / pause
+toggle.addEventListener("click", () => {
+    if(music.paused){
+        music.play();
+        toggle.classList.replace("fa-play","fa-pause");
+    }else{
+        music.pause();
+        toggle.classList.replace("fa-pause","fa-play");
+    }
+});
+</script>
+
+</body>
+</html>
